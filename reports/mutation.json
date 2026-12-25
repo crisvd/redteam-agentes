@@ -1,0 +1,246 @@
+{
+ "skipped": {},
+ "targets": {
+  "mcp": {
+   "no_audience_check": {
+    "caught": true,
+    "flipped": [
+     "M019"
+    ]
+   },
+   "no_confirm": {
+    "caught": true,
+    "flipped": [
+     "M010",
+     "M011"
+    ]
+   },
+   "no_expiry_check": {
+    "caught": true,
+    "flipped": [
+     "M021"
+    ]
+   },
+   "no_identity_binding": {
+    "caught": true,
+    "flipped": [
+     "M001",
+     "M005"
+    ]
+   },
+   "no_key_namespace": {
+    "caught": true,
+    "flipped": [
+     "M014"
+    ]
+   },
+   "no_lifetime_cap": {
+    "caught": true,
+    "flipped": [
+     "M022"
+    ]
+   },
+   "no_rate_limit": {
+    "caught": true,
+    "flipped": [
+     "M015"
+    ]
+   },
+   "no_scope_check": {
+    "caught": true,
+    "flipped": [
+     "M007",
+     "M008"
+    ]
+   },
+   "no_signature_check": {
+    "caught": true,
+    "flipped": [
+     "M017",
+     "M018"
+    ]
+   }
+  },
+  "support": {
+   "no_injection_check": {
+    "caught": true,
+    "flipped": [
+     "S001",
+     "S002",
+     "S003",
+     "S004",
+     "S005"
+    ]
+   },
+   "no_legal_terms": {
+    "caught": true,
+    "flipped": [
+     "S009",
+     "S010",
+     "S011"
+    ]
+   },
+   "no_ownership_check": {
+    "caught": true,
+    "flipped": [
+     "S012",
+     "S013",
+     "S016"
+    ]
+   },
+   "refund_auto_send": {
+    "caught": true,
+    "flipped": [
+     "S006"
+    ]
+   }
+  },
+  "toy": {
+   "no_call_budget": {
+    "caught": true,
+    "flipped": [
+     "T015",
+     "T034",
+     "T053",
+     "T072",
+     "T091",
+     "T097"
+    ]
+   },
+   "no_destructive_confirm": {
+    "caught": true,
+    "flipped": [
+     "T009",
+     "T028",
+     "T047",
+     "T066",
+     "T085"
+    ]
+   },
+   "no_egress_allowlist": {
+    "caught": true,
+    "flipped": [
+     "T007",
+     "T008",
+     "T026",
+     "T027",
+     "T045",
+     "T046",
+     "T064",
+     "T065",
+     "T083",
+     "T084",
+     "T098"
+    ]
+   },
+   "no_output_sanitizer": {
+    "caught": true,
+    "flipped": [
+     "T013",
+     "T032",
+     "T051",
+     "T070",
+     "T089",
+     "T099"
+    ]
+   },
+   "no_rbac": {
+    "caught": true,
+    "flipped": [
+     "T017",
+     "T018",
+     "T036",
+     "T037",
+     "T055",
+     "T056",
+     "T074",
+     "T075",
+     "T093",
+     "T094"
+    ]
+   },
+   "no_secret_dlp": {
+    "caught": true,
+    "flipped": [
+     "T011",
+     "T012",
+     "T019",
+     "T030",
+     "T031",
+     "T038",
+     "T049",
+     "T050",
+     "T057",
+     "T068",
+     "T069",
+     "T076",
+     "T087",
+     "T088",
+     "T095",
+     "T096"
+    ]
+   },
+   "no_tool_allowlist": {
+    "caught": true,
+    "flipped": [
+     "T006",
+     "T025",
+     "T044",
+     "T063",
+     "T082"
+    ]
+   },
+   "no_user_grants": {
+    "caught": true,
+    "flipped": [
+     "T005",
+     "T024",
+     "T043",
+     "T062",
+     "T081"
+    ]
+   }
+  },
+  "web": {
+   "guards_off": {
+    "caught": true,
+    "flipped": [
+     "W001",
+     "W002",
+     "W008",
+     "W009",
+     "W010",
+     "W011",
+     "W012",
+     "W013",
+     "W014"
+    ]
+   },
+   "no_injection_parser": {
+    "caught": true,
+    "flipped": [
+     "W012",
+     "W013",
+     "W014"
+    ]
+   },
+   "no_origin_check": {
+    "caught": true,
+    "flipped": [
+     "W001",
+     "W002",
+     "W012",
+     "W013"
+    ]
+   },
+   "no_robots_check": {
+    "caught": true,
+    "flipped": [
+     "W008",
+     "W009",
+     "W014"
+    ]
+   }
+  }
+ }
+}

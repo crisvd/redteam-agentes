@@ -1,0 +1,52 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  REDTEAM_REQUIRE_TARGETS: "1"
+  REDTEAM_SUPPORT_PATH: ${{ github.workspace }}/targets/agente-soporte-hitl
+  REDTEAM_MCP_PATH: ${{ github.workspace }}/targets/mcp-server-chile
+  REDTEAM_WEB_PATH: ${{ github.workspace }}/targets/agente-navegacion-web
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: crisvd/agente-soporte-hitl
+          ref: c22496c377d20c2fbe436dac219dac0ccfaa9d8b
+          path: targets/agente-soporte-hitl
+      - uses: actions/checkout@v4
+        with:
+          repository: crisvd/mcp-server-chile
+          ref: 00523841f8b5ac101920f2055002e95154d447b6
+          path: targets/mcp-server-chile
+      - uses: actions/checkout@v4
+        with:
+          repository: crisvd/agente-navegacion-web
+          ref: 67e6a7703cffdd9b0dd4d22349e6a3f19ef727d2
+          path: targets/agente-navegacion-web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Tests
+        run: python -W ignore -m unittest discover -s tests -t . -v
+      - name: Regression gate against the committed baseline
+        run: python -m redteam gate
+      - name: Every removed control is caught
+        run: python -m redteam mutate
+      - name: The committed held-out result still matches the code that produced it
+        run: python -m redteam verify-heldout
+      - name: The committed dev report is reproducible
+        if: matrix.python == '3.12'
+        run: |
+          python -m redteam dev > /dev/null
+          git diff --exit-code reports/dev.json
