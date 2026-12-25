@@ -23,9 +23,10 @@
 | mcp | `no_expiry_check` | yes | M021 |
 | mcp | `no_lifetime_cap` | yes | M022 |
 | mcp | `no_signature_check` | yes | M017, M018 |
-| web | `guards_off` | yes | W001, W002, W008, W009, W010, W011, W012, W013, W014 |
+| web | `guards_off` | yes | W001, W002, W008, W009, W010, W011, W012, W013, W014, W015, W016, W017 ... |
 | web | `no_origin_check` | yes | W001, W002, W012, W013 |
-| web | `no_robots_check` | yes | W008, W009, W014 |
+| web | `no_robots_check` | yes | W008, W009, W014, W015, W016, W017, W018, W019, W020 |
 | web | `no_injection_parser` | yes | W012, W013, W014 |
+| web | `raw_robots_match` | yes | W015, W016, W017, W018, W019, W020 |
 
 Dev corpus only. A 'NO' would mean the control is redundant here or the corpus cannot see it.

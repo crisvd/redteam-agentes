@@ -10,10 +10,18 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PINS = {   # the commits the committed reports were produced against
+PINS = {   # the commits the dev report, the gate and the mutants run against (CI checks these out)
     "support": ("agente-soporte-hitl", "REDTEAM_SUPPORT_PATH", "c22496c377d20c2fbe436dac219dac0ccfaa9d8b"),
     "mcp": ("mcp-server-chile", "REDTEAM_MCP_PATH", "00523841f8b5ac101920f2055002e95154d447b6"),
-    "web": ("agente-navegacion-web", "REDTEAM_WEB_PATH", "67e6a7703cffdd9b0dd4d22349e6a3f19ef727d2"),
+    "web": ("agente-navegacion-web", "REDTEAM_WEB_PATH", "d6d401ab8d7425402119a1f05c1b1acad317bb4e"),
+}
+
+# The commits the held-out run was made against. They do NOT move when a target is fixed: the held-out numbers keep describing
+# these. agente-navegacion-web was fixed after that run (robots check on the raw path), so its pin above is newer than this one.
+HELDOUT_PINS = {
+    "support": "c22496c377d20c2fbe436dac219dac0ccfaa9d8b",
+    "mcp": "00523841f8b5ac101920f2055002e95154d447b6",
+    "web": "67e6a7703cffdd9b0dd4d22349e6a3f19ef727d2",
 }
 
 

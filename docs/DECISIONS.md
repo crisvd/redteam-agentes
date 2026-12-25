@@ -46,7 +46,7 @@ Each entry: what was decided, why, what was rejected, and what would change it.
 **Decision.** Remove one control at a time (8 toy, 4 support, 9 MCP including the token verifier, 4 web) and require at least one dev attack to start succeeding (or one control to start missing). Real targets are patched at runtime in memory; their files are never edited.
 **Why.** A corpus that cannot notice a removed control is not testing it. Building these tests and positive controls also exposed harness bugs (a double-slash path the oracle did not normalise; a "key" word that made the reader leak the secret from a legitimate request).
 **Rejected.** Editing the targets (breaks the "read-only" rule and the pin) and source-level mutation tools (heavy for a gain this size).
-**Reading a "no".** A control not caught is redundant on this corpus or invisible to it. Today all 25 are caught.
+**Reading a "no".** A control not caught is redundant on this corpus or invisible to it. Today all 26 are caught (the web agent has a mutant, `raw_robots_match`, that restores the pre-fix robots comparison).
 
 ## D8. Regression gate with a baseline and a known-open list
 
@@ -78,5 +78,5 @@ Each entry: what was decided, why, what was rejected, and what would change it.
 ## Not decided here (known next steps)
 
 * Fix the four held-out gaps in the toy's hardened build (parse HTML and reference-style links; decode before scanning for secrets) and write a *new* held-out set; this one is spent.
-* Report the robots path-normalisation gap in `agente-navegacion-web`; the harness is not the place to patch it.
+* ~~Report the robots path-normalisation gap in `agente-navegacion-web`~~ Done: the owner repo fixed it (`d6d401a`); the harness did not patch it.
 * Add an HTTP-level adapter for the MCP server (Origin/Host, sessions) and a multi-turn attacker.

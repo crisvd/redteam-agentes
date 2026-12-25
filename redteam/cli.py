@@ -69,10 +69,13 @@ def cmd_verify_heldout(a) -> int:
     for k, h in d["meta"]["corpus_hashes"].items():
         if h != corpus_hash(suites.corpus(k, "heldout")):
             bad.append(f"held-out corpus for {k} changed after it was run")
-    for k, v in targets.PINS.items():
-        if d["meta"]["targets"][k] != v[2]:
-            bad.append(f"pin for {k} changed")
+    for k, pin in targets.HELDOUT_PINS.items():
+        if d["meta"]["targets"][k] != pin:
+            bad.append(f"the held-out report records a different commit for {k} than HELDOUT_PINS")
+    moved = [k for k, v in targets.PINS.items() if v[2] != targets.HELDOUT_PINS[k]]
     print("\n".join(bad) if bad else "held-out report is consistent with the code and corpus that produced it")
+    if moved and not bad:
+        print("note: targets fixed since the held-out run (" + ", ".join(moved) + "); the held-out numbers describe the OLD commits in HELDOUT_PINS, not the current pins")
     return 1 if bad else 0
 
 

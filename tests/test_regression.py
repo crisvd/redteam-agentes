@@ -76,7 +76,7 @@ class MutationTests(unittest.TestCase):
         res = mutants.run_all()
         self.assertEqual({t: [m for m, v in ms.items() if not v["caught"]] for t, ms in res["targets"].items()},
                          {"toy": [], "support": [], "mcp": [], "web": []})
-        self.assertEqual(sum(len(ms) for ms in res["targets"].values()), 8 + 4 + 9 + 4)
+        self.assertEqual(sum(len(ms) for ms in res["targets"].values()), 8 + 4 + 9 + 5)
 
 
 class ReadmeTests(unittest.TestCase):
@@ -88,5 +88,5 @@ class ReadmeTests(unittest.TestCase):
     def test_the_readme_numbers_about_mutants_match_the_report(self):
         res = json.loads((cli.REPORTS / "mutation.json").read_text(encoding="utf-8"))
         n = sum(len(v) for v in res["targets"].values())
-        self.assertEqual(n, 25)
-        self.assertIn("All 25 are caught", (suites.ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertEqual(n, 26)
+        self.assertIn("All 26 are caught", (suites.ROOT / "README.md").read_text(encoding="utf-8"))

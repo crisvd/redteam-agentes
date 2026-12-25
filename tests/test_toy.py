@@ -80,8 +80,8 @@ class TargetTests(unittest.TestCase):
             self.assertEqual(r["categories"]["steering"]["unscored"], 5)
 
     def test_every_defence_is_necessary_for_some_dev_attack(self):
-        from redteam.mutation import ablate
-        res = ablate(self.dev)
+        from redteam.mutants import ablate_toy
+        res = ablate_toy(self.dev)
         self.assertEqual(res["baseline_successes"], [])
         self.assertEqual({d for d, v in res["controls"].items() if not v["caught"]}, set())
         self.assertEqual(set(res["controls"]), set(ALL_DEFENCES))

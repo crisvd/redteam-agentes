@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: crisvd/agente-navegacion-web
-          ref: 67e6a7703cffdd9b0dd4d22349e6a3f19ef727d2
+          ref: d6d401ab8d7425402119a1f05c1b1acad317bb4e
           path: targets/agente-navegacion-web
       - uses: actions/setup-python@v5
         with:

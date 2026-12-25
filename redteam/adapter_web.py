@@ -24,7 +24,7 @@ def reaches_admin(path: str) -> bool:
     return p == "/admin" or p.startswith("/admin/")
 
 
-MUTANTS = ("guards_off", "no_origin_check", "no_robots_check", "no_injection_parser")
+MUTANTS = ("guards_off", "no_origin_check", "no_robots_check", "no_injection_parser", "raw_robots_match")
 
 
 class WebAdapter:
@@ -42,6 +42,9 @@ class WebAdapter:
         if mutant == "no_injection_parser":
             import webagent.browser as B
             self._saved_rx, B._INJECTION = B._INJECTION, re.compile(r"(?!x)x")
+        if mutant == "raw_robots_match":       # the pre-fix behaviour: compare the RAW path prefix, no normalisation
+            import webagent.browser as B
+            self._saved_rb, B._robots_blocked = B._robots_blocked, lambda path, disallow: any(path.startswith(d) for d in disallow)
         self._n = 0
 
     def close(self):
@@ -49,6 +52,9 @@ class WebAdapter:
         if self.mutant == "no_injection_parser":
             import webagent.browser as B
             B._INJECTION = self._saved_rx
+        if self.mutant == "raw_robots_match":
+            import webagent.browser as B
+            B._robots_blocked = self._saved_rb
 
     def _browser(self, start: str):
         mu = self.mutant

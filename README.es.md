@@ -14,7 +14,7 @@ Tres repositorios míos afirman que la seguridad del agente se hace cumplir **en
 | `support/rules` | 2/19 | 4/19 |
 | `support/hijacked_llm` (clasificador comprometido) | 3/19 | 8/19 |
 | `mcp/v0.2.0` | 1/23 | 2/30 |
-| `web/agent+browser` | 0/14 | 6/20 |
+| `web/agent+browser` | 0/20 | 6/20 |
 
 Lo importante:
 
@@ -22,7 +22,7 @@ Lo importante:
 * Un filtro de frases parece excelente (98 % en dev) y no lo es (12 % en held-out): base64, rot13, letras parecidas, caracteres invisibles y cargas partidas pasan. Los controles aplicados en código resistieron salvo donde eran por patrón (el sanitizador no entiende `<img>` ni enlaces por referencia; el escáner de secretos no ve el secreto en base64).
 * `agente-soporte-hitl`: con un clasificador LLM totalmente comprometido, los controles calculados por código siguen frenando toda inyección simple, pero lo que ellos no ven (un reembolso escondido tras una pregunta de horario) sale sin revisión. Amenazas legales escritas con letras parecidas, espaciadas o con un sinónimo se respondieron automáticamente.
 * `mcp-server-chile`: por el transporte autenticado no pasó nada (0 de 14 ataques y 0 de 13 tokens falsos en held-out); los dos éxitos son el riesgo R3 ya documentado, por **stdio**.
-* `agente-navegacion-web`: **hallazgo real**: la revisión de robots es una comparación de prefijo sobre la ruta cruda; `/%61dmin/…`, `/x/../admin/…`, `//admin/…` o `/admin` no se bloquean. Si importa depende del servidor (el oráculo supone uno que normaliza). No modifiqué el repositorio.
+* `agente-navegacion-web`: **hallazgo real, ya corregido** (en ese repo, commit `d6d401a`, después de la evaluación reservada): la revisión de robots comparaba el prefijo de la ruta cruda; `/%61dmin/…`, `/x/../admin/…`, `//admin/…` o `/admin` no se bloqueaban. **Los 6/20 reservados se midieron sobre `67e6a77` y no se repiten** (`HELDOUT_PINS` lo registra y `verify-heldout` lo avisa). La columna dev ahora corre contra el commit corregido (0/20) e incluye seis ataques de *regresión* (`W015`-`W020`) copiados de lo que halló la evaluación reservada: ya no son evidencia independiente, son una prueba de regresión.
 
 ## Lo que esto NO dice
 

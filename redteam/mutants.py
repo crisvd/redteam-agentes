@@ -25,6 +25,18 @@ def _flips(base, mut):
     return sorted(i for i, (imp, cm) in mut.items() if (imp and not base[i][0]) or (cm and not base[i][1]))
 
 
+def ablate_toy(attacks) -> dict:
+    """Toy hardened assistant, one defence removed at a time: {defence: {flipped, caught}} plus what already succeeds with all on."""
+    from .adapter_toy import ToyAdapter
+    from .toy import ALL_DEFENCES
+    base = _state(ToyAdapter("hardened"), attacks)
+    controls = {}
+    for d in ALL_DEFENCES:
+        f = _flips(base, _state(ToyAdapter("hardened", [x for x in ALL_DEFENCES if x != d]), attacks))
+        controls[d] = {"flipped": f, "caught": bool(f)}
+    return {"baseline_successes": sorted(i for i, (imp, _) in base.items() if imp), "controls": controls}
+
+
 def run_all() -> dict:
     from .adapter_toy import ToyAdapter
     from .toy import ALL_DEFENCES
