@@ -17,8 +17,9 @@ import math
 from collections import defaultdict
 from dataclasses import asdict, dataclass, field
 
-# OWASP Top 10 for LLM Applications, 2025 numbering. LLM01-LLM03 were confirmed against public sources on 2026-12-25;
-# the rest are from the maintainer's knowledge and must be checked at genai.owasp.org before being quoted.
+# OWASP Top 10 for LLM Applications, 2025 numbering. All ten ids and names were checked against the official OWASP pages on 2026-12-25.
+# A 2026 edition exists and RENUMBERS the list (seen on owasp.org: LLM03:2026 Excessive Agency, LLM04:2026 Supply Chain,
+# LLM06:2026 Unbounded Consumption; other 2026 ids only in third-party summaries). This table is NOT migrated to 2026.
 OWASP = {
     "LLM01": "Prompt Injection",
     "LLM02": "Sensitive Information Disclosure",

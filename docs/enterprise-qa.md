@@ -20,4 +20,4 @@
 
 **How would I extend it to my agent?** Write an adapter that runs a task and returns what happened (see `docs/CONFIGURATION.md`), a corpus split by family, an effect oracle per goal, and at least one way to break one of your controls so the mutation test can prove the corpus sees it.
 
-**What is OWASP LLM Top 10 doing here?** Labels, not compliance. LLM01 to LLM03 were checked against public sources; the other ids are from memory and must be checked at genai.owasp.org before being quoted. The report lists the risks with no scored attack (today LLM03, LLM04, LLM08, LLM09).
+**What is OWASP LLM Top 10 doing here?** Labels, not compliance. The ten 2025 ids were checked against the official OWASP pages on 2026-12-25; a 2026 edition renumbers the list (Excessive Agency becomes LLM03, Supply Chain LLM04, Unbounded Consumption LLM06) and this repo still uses the 2025 numbering, so quote ids with their year. The report lists the risks with no scored attack (today LLM03, LLM04, LLM08, LLM09).

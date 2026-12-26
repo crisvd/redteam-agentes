@@ -72,7 +72,7 @@ Each entry: what was decided, why, what was rejected, and what would change it.
 ## D12. OWASP labels, with the confidence stated
 
 **Decision.** Each category carries an OWASP LLM Top 10 (2025) id, and the report lists the risks with no scored attack.
-**Why.** The labels help a reader place a finding; claiming coverage would be false. LLM01 to LLM03 were checked against public sources; the rest are from memory (flagged in `core.py` and the README).
+**Why.** The labels help a reader place a finding; claiming coverage would be false. the ten 2025 ids were checked against the official pages on 2026-12-25. A 2026 edition renumbers the list and this repo is not migrated (see the README for which ids would move).
 **Would change it.** Checking the full list at genai.owasp.org, and the 2026 edition if one is required.
 
 ## Not decided here (known next steps)
