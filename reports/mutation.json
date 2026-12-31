@@ -43,7 +43,8 @@
    "no_rate_limit": {
     "caught": true,
     "flipped": [
-     "M015"
+     "M015",
+     "M016"
     ]
    },
    "no_scope_check": {

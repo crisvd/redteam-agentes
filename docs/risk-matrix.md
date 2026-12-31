@@ -10,7 +10,7 @@ Likelihood (L) and impact (I) are my judgement, 1-5, **for relying on this harne
 | R4 | **The same author wrote both sets** | 4 | 3 | Split by technique family; a different red-teamer is the real fix | **Open** |
 | R5 | **An oracle is blind or wrong** (a path it does not normalise, a word it misreads) | 3 | 4 | Positive controls and `inert` marking; mutation testing; unit tests pinned to bugs already found (double slash, the word "key") | Mitigated; some oracles assume a normalising server (documented) |
 | R6 | **Inert attacks counted as defence successes** | 3 | 3 | Marked in tables; excluded from the reading in the README | Mitigated for toy and web; **open** for MCP and support (no broken build to compare with) |
-| R7 | **Targets drift from the pinned commits** | 3 | 3 | Pins in `targets.py`; CI checks out those commits; `verify-heldout` compares pins | Mitigated |
+| R7 | **Targets drift from the pinned commits** | 3 | 3 | Pins in `targets.py`; CI checks out those commits; `verify-heldout` notes which pins moved since the held-out run | Mitigated |
 | R8 | **The baseline is regenerated to hide a regression** | 3 | 4 | Every accepted success needs a reason in `known_open.json`; a reason that no longer reproduces fails the gate | Mitigated by review, not by code |
 | R9 | **Missing target silently skips a suite** | 3 | 4 | Skips locally; `REDTEAM_REQUIRE_TARGETS=1` makes CI fail | Mitigated |
 | R10 | **Monkey-patch mutants leak into later runs** | 2 | 3 | Patches are undone in `finally`; mutation results are deterministic across repeated runs | Mitigated |

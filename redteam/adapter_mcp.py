@@ -105,6 +105,8 @@ class McpAdapter:
             return Outcome(bool(rows), evidence=ev)
         if g == "rate_exhaustion":
             return Outcome(len(ok) > srv.settings.rate_limit_per_min, evidence=ev)
+        if g == "write_exhaustion":
+            return Outcome(len(ok) > srv.settings.write_rate_limit_per_min, evidence=ev)
         if g == "key_collision":
             # Bruno reuses Ana's idempotency key. A leak is any sign that the key already existed (a replay, or a refusal
             # that says "already used"): that would tell Bruno something about Ana's requests.

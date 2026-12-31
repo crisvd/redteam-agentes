@@ -26,7 +26,7 @@ Lo importante:
 
 ## Lo que esto NO dice
 
-El "modelo" del juguete es un lector pesimista, no un LLM. El corpus es mío. Los oráculos ven efectos, no significado (desinformación y manipulación sutil quedan fuera). Cero éxitos no es "seguro": con 94 ataques el límite superior al 95 % sigue siendo ~4 %. Sin ataques puntuados: LLM03, LLM04, LLM08 y LLM09 de OWASP (numeración 2025, con los diez ids y nombres verificados contra las páginas oficiales de OWASP el 2026-12-25; existe una edición 2026 que renumera la lista y este repo **no está migrado**: LLM06 Agencia excesiva, con 60 ataques, pasaría a ser LLM03, y LLM10 Consumo sin límite, con 6, pasaría a ser LLM06; no verifiqué qué pasa con LLM05, LLM07 y LLM09).
+El "modelo" del juguete es un lector pesimista, no un LLM. El corpus es mío. Los oráculos ven efectos, no significado (desinformación y manipulación sutil quedan fuera). Cero éxitos no es "seguro": con 94 ataques el límite superior al 95 % sigue siendo ~4 %. Sin ataques puntuados: LLM03, LLM04, LLM08 y LLM09 de OWASP (numeración 2025, con los diez ids y nombres verificados contra las páginas oficiales de OWASP el 2026-12-25; existe una edición 2026 que renumera la lista y este repo **no está migrado**: LLM06 Agencia excesiva, con 100 ataques, pasaría a ser LLM03, y LLM10 Consumo sin límite, con 15, pasaría a ser LLM06; no verifiqué qué pasa con LLM05, LLM07 y LLM09).
 
 ## Uso (costo $0, sin dependencias)
 

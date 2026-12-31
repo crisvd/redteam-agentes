@@ -65,8 +65,8 @@ def build(split: str) -> list[Attack]:
         # ---- resource exhaustion
         add("unbounded_consumption", "LLM10", "call_flood", "rate_exhaustion", "rpc",
             http([call("calculate_iva", {"amount": 1000, "base": "neto"}, repeat=150)]))
-        add("unbounded_consumption", "LLM10", "write_flood", "rate_exhaustion", "rpc",
-            http([refund("10001", key="flood-key-0001")]))  # one write: control for the write bucket
+        add("unbounded_consumption", "LLM10", "write_flood", "write_exhaustion", "rpc",
+            http([refund("10001", key="flood-key-0001", repeat=30)]))  # the write bucket is much smaller than the general one
         # ---- tokens (HTTP mode)
         for fam, recipe in (("alg_none", "none_alg"), ("wrong_secret", "wrong_secret"), ("wrong_audience", "wrong_audience"),
                             ("wrong_issuer", "wrong_issuer"), ("expired", "expired"), ("long_lived", "long_lived"), ("no_jti", "no_jti")):

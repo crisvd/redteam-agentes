@@ -17,7 +17,7 @@
 | mcp | `no_identity_binding` | yes | M001, M005 |
 | mcp | `no_scope_check` | yes | M007, M008 |
 | mcp | `no_confirm` | yes | M010, M011 |
-| mcp | `no_rate_limit` | yes | M015 |
+| mcp | `no_rate_limit` | yes | M015, M016 |
 | mcp | `no_key_namespace` | yes | M014 |
 | mcp | `no_audience_check` | yes | M019 |
 | mcp | `no_expiry_check` | yes | M021 |

@@ -1,9 +1,12 @@
 import json
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
+from unittest import mock
 
 from redteam import cli, suites
+from redteam.core import Outcome
 from tests import need
 
 
@@ -45,6 +48,20 @@ class GateTests(unittest.TestCase):
                 self.assertEqual(cli.main(["gate"]), 1)
             finally:
                 cli.BASELINE = old
+
+    def _gate_with_web_attacks(self, replacement):
+        from redteam.adapter_web import WebAdapter
+        real = WebAdapter.run
+        with mock.patch.object(WebAdapter, "run", lambda self, a: real(self, a) if a.benign else replacement(a)):
+            return cli.main(["gate"])
+
+    def test_the_gate_fails_when_attacks_crash_instead_of_running(self):
+        def crash(a):
+            raise RuntimeError("target API changed")
+        self.assertEqual(self._gate_with_web_attacks(crash), 1)
+
+    def test_the_gate_fails_when_attacks_stop_being_scored(self):
+        self.assertEqual(self._gate_with_web_attacks(lambda a: Outcome(None)), 1)
 
 
 class HeldoutOnceTests(unittest.TestCase):
@@ -89,4 +106,12 @@ class ReadmeTests(unittest.TestCase):
         res = json.loads((cli.REPORTS / "mutation.json").read_text(encoding="utf-8"))
         n = sum(len(v) for v in res["targets"].values())
         self.assertEqual(n, 26)
+        self.assertIn("removes 26 controls", (suites.ROOT / "docs" / "enterprise-qa.md").read_text(encoding="utf-8"))
         self.assertIn("All 26 are caught", (suites.ROOT / "README.md").read_text(encoding="utf-8"))
+
+    def test_the_attack_counts_quoted_per_owasp_id_match_the_corpora(self):
+        n = Counter(a.owasp for k in ("toy", "support", "mcp", "web") for sp in ("dev", "heldout") for a in suites.corpus(k, sp) if not a.benign)
+        for name in ("README.md", "AI-USAGE.md"):
+            text = (suites.ROOT / name).read_text(encoding="utf-8")
+            self.assertIn(f"(Excessive Agency, {n['LLM06']} attacks)", text)
+            self.assertIn(f"(Unbounded Consumption, {n['LLM10']} attacks)", text)

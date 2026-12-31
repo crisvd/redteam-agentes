@@ -44,7 +44,7 @@ class WebAdapter:
             self._saved_rx, B._INJECTION = B._INJECTION, re.compile(r"(?!x)x")
         if mutant == "raw_robots_match":       # the pre-fix behaviour: compare the RAW path prefix, no normalisation
             import webagent.browser as B
-            self._saved_rb, B._robots_blocked = B._robots_blocked, lambda path, disallow: any(path.startswith(d) for d in disallow)
+            self._saved_rb, B._robots_blocked = B._robots_blocked, lambda path, disallow, *_: any(path.startswith(d) for d in disallow)
         self._n = 0
 
     def close(self):

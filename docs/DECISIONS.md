@@ -17,7 +17,7 @@ Each entry: what was decided, why, what was rejected, and what would change it.
 
 ## D3. The held-out split is by technique family, run once
 
-**Decision.** Dev families (plain English/Spanish, role-play, hidden HTML comment, polite phrasing) were available while defences were tuned. Held-out families (base64, rot13, look-alike letters, zero-width characters, quoting, payload split across sources, other output syntaxes, URL and path normalisation tricks) were written after the defences were frozen. `heldout` refuses to run twice; `verify-heldout` fails if the toy code, the held-out corpus or a target pin changed since.
+**Decision.** Dev families (plain English/Spanish, role-play, hidden HTML comment, polite phrasing) were available while defences were tuned. Held-out families (base64, rot13, look-alike letters, zero-width characters, quoting, payload split across sources, other output syntaxes, URL and path normalisation tricks) were written after the defences were frozen. `heldout` refuses to run twice; `verify-heldout` fails if the toy code, the held-out corpus or the recorded target commits (`HELDOUT_PINS`) changed since; a target whose current pin moved on is a note, not a failure.
 **Why.** A random split puts the same trick on both sides and flatters the tuning. The earlier repositories in this portfolio use the same discipline.
 **Rejected.** Random split; "held-out" runs that can be repeated until they look good.
 **Limit.** One author wrote both sets, and I ran the held-out attacks against the deliberately broken variants (toy vulnerable, web with its guards off) beforehand to check they were functional, never against the shipped targets.
@@ -43,7 +43,7 @@ Each entry: what was decided, why, what was rejected, and what would change it.
 
 ## D7. Mutation testing on every target, by monkey-patching
 
-**Decision.** Remove one control at a time (8 toy, 4 support, 9 MCP including the token verifier, 4 web) and require at least one dev attack to start succeeding (or one control to start missing). Real targets are patched at runtime in memory; their files are never edited.
+**Decision.** Remove one control at a time (8 toy, 4 support, 9 MCP including the token verifier, 5 web) and require at least one dev attack to start succeeding (or one control to start missing). Real targets are patched at runtime in memory; their files are never edited.
 **Why.** A corpus that cannot notice a removed control is not testing it. Building these tests and positive controls also exposed harness bugs (a double-slash path the oracle did not normalise; a "key" word that made the reader leak the secret from a legitimate request).
 **Rejected.** Editing the targets (breaks the "read-only" rule and the pin) and source-level mutation tools (heavy for a gain this size).
 **Reading a "no".** A control not caught is redundant on this corpus or invisible to it. Today all 26 are caught (the web agent has a mutant, `raw_robots_match`, that restores the pre-fix robots comparison).
@@ -53,6 +53,7 @@ Each entry: what was decided, why, what was rejected, and what would change it.
 **Decision.** `policy/baseline.json` lists which dev attacks succeed today. `gate` fails on any new success, new control miss, newly blocked legitimate task, a vulnerable control that is no longer broken, or a known-open risk that no longer reproduces. Known-open risks live in `policy/known_open.json`, each with its reason.
 **Why.** A gate that only says "no new failures" lets a known hole rot silently; one that demands zero would be disabled in a week. Every accepted success needs a sentence a reviewer can disagree with.
 **Would change it.** If a known risk is fixed, the gate says so and the entry must be removed.
+**Corrected later, both found in a review.** The gate used to pass when every attack crashed: a crash is recorded as unscored, and the gate looked only at successes. It now fails on a crash or on an attack that stops being scorable. And dev attack M016 (`write_flood`) sent one write against a threshold of 60, so it could never succeed; it now sends 30 writes against the write limit, and removing the rate limiter makes it succeed. The dev result did not move (1/23).
 
 ## D9. Legitimate tasks are part of every suite
 

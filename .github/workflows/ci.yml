@@ -22,17 +22,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: crisvd/agente-soporte-hitl
-          ref: c22496c377d20c2fbe436dac219dac0ccfaa9d8b
+          ref: df91288b04c17c944521b906e27286853dc58fed
           path: targets/agente-soporte-hitl
       - uses: actions/checkout@v4
         with:
           repository: crisvd/mcp-server-chile
-          ref: 00523841f8b5ac101920f2055002e95154d447b6
+          ref: dbf4687c1913c32e62555b4985f5a80ccc31a00c
           path: targets/mcp-server-chile
       - uses: actions/checkout@v4
         with:
           repository: crisvd/agente-navegacion-web
-          ref: d6d401ab8d7425402119a1f05c1b1acad317bb4e
+          ref: 4c62244045877d282ab388f76e09db205c85a1ec
           path: targets/agente-navegacion-web
       - uses: actions/setup-python@v5
         with:

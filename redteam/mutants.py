@@ -3,7 +3,7 @@
 toy      every defence of the hardened assistant, removed by configuration
 support  four controls of agente-soporte-hitl, removed at runtime by monkey-patching (the target's files are never edited)
 mcp      nine controls of mcp-server-chile (tools/state) and of its token verifier
-web      four controls of the web agent (the repo's own UNSAFE switches, plus its injection parser)
+web      five controls of the web agent (the repo's own UNSAFE switches, its injection parser and the pre-fix robots comparison)
 
 "Caught" means at least one dev attack that did not succeed (or whose control did not miss) now does.
 A control that is not caught is either redundant on this corpus or invisible to it: both are worth knowing.

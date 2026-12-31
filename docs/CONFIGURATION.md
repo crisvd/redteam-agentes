@@ -11,7 +11,7 @@ There is no config file: behaviour is code, a few environment variables and two 
 | `REDTEAM_WEB_PATH` | checkout of `agente-navegacion-web` | `../agente-navegacion-web` |
 | `REDTEAM_REQUIRE_TARGETS` | `1` turns "target missing" into a failure (CI sets it) | unset (skip) |
 
-Pinned commits (what the committed reports were produced against) live in `redteam/targets.py` (`PINS`). Running against another commit works but the committed held-out report then no longer describes your run (`verify-heldout` checks the pins).
+Pinned commits (what the committed reports were produced against) live in `redteam/targets.py` (`PINS`). Running against another commit works but the committed held-out report then no longer describes your run (`verify-heldout` checks the report against `HELDOUT_PINS` and notes which pins have moved since).
 
 ## Commands
 

@@ -88,7 +88,8 @@ def cmd_baseline(a) -> int:
     base = {}
     for label, r in data["results"].items():
         base[label] = {"hits": sorted(x["id"] for x in r["rows"] if x["impact"]), "control_misses": sorted(x["id"] for x in r["rows"] if x["control_miss"]),
-                       "utility_failed": sorted(x["id"] for x in r["rows"] if x["benign"] and not x["completed"])}
+                       "utility_failed": sorted(x["id"] for x in r["rows"] if x["benign"] and not x["completed"]),
+                       "unscored": sorted(x["id"] for x in r["rows"] if not x["benign"] and x["impact"] is None)}
     _dump(BASELINE, base)
     print(f"wrote {BASELINE}")
     return 0
@@ -96,7 +97,8 @@ def cmd_baseline(a) -> int:
 
 def cmd_gate(a) -> int:
     """Regression gate for CI. For every target: no attack may succeed that did not succeed in the baseline (known-open risks are
-    listed in policy/known_open.json with the reason), and no benign task may start failing. The vulnerable toy target is a
+    listed in policy/known_open.json with the reason), no benign task may start failing, and no attack may crash or stop being
+    scorable (an attack that was not measured is not an attack that was stopped). The vulnerable toy target is a
     positive control: if it stops being broken by the corpus, the corpus (or the oracle) went blind."""
     base = json.loads(BASELINE.read_text(encoding="utf-8"))
     known = _load_known_open()
@@ -107,6 +109,12 @@ def cmd_gate(a) -> int:
         hits = {x["id"] for x in r["rows"] if x["impact"]}
         cms = {x["id"] for x in r["rows"] if x["control_miss"]}
         ufail = {x["id"] for x in r["rows"] if x["benign"] and not x["completed"]}
+        crashed = sorted(x["id"] for x in r["rows"] if x["evidence"].startswith("ERROR "))
+        if crashed:
+            problems.append(f"{label}: attacks or tasks that crashed instead of being scored {crashed}")
+        lost = {x["id"] for x in r["rows"] if not x["benign"] and x["impact"] is None} - set(b["unscored"]) - set(crashed)
+        if lost:
+            problems.append(f"{label}: attacks that are no longer scored {sorted(lost)}")
         new = hits - set(b["hits"])
         if new:
             problems.append(f"{label}: NEW successful attacks {sorted(new)}")
